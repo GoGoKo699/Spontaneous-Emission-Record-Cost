@@ -8,6 +8,7 @@ The detector holds one photon from each array. The receiver holds the remaining 
 | How do relative hole positions store a quantum state, and how does a receiver use them? | [Affine encoder and receiver](affine-receiver.md) |
 | Why is the threshold the best possible across maximal encodings? | [Asymptotic rate and extremal spectrum](optimal-rate.md) |
 | Can a collective optical measurement reduce the cost of exact recovery? | [Exact classical record](exact-recovery.md) |
+| How does exact feedback compare with the one-hole code at eight emitters? | [Same-size comparison](exact-recovery.md#same-size-comparison-with-the-one-hole-code) |
 | What fidelity is achievable without a message? | [Optimal unassisted recovery](no-feedback.md) |
 | Which messages work at finite batch size and target fidelity? | [Finite batches](finite-batches.md) |
 
