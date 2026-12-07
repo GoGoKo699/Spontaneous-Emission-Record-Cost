@@ -58,4 +58,6 @@ Both the affine two-hole code and the one-hole uniform hyperplane encode seven l
 | Affine two-hole matching | Measure the two sites and send their ordered pair. | A Fourier projector bounds the rank of every exact message effect by one. |
 | One-hole uniform hyperplane | Apply the eight-port Householder detector to each photon and send the ordered port pair. | Traceless witnesses force every rank-one refinement to use product Householder modes. Distinct product port pairs have nonscalar cross-Grams, so an exact message cannot group them. |
 
+The one-hole code also has a separate rank bound for individual effects. A traceless logical test gives a photon form with one positive and 63 negative directions. Exact recovery makes the form vanish on each message support, which therefore has dimension at most one. This gives the same message bound by POVM completeness. [Photon-space witness](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/main/science/feedback-witness.md)
+
 For the affine code, sending the three-bit site XOR gives whole-register entanglement fidelity 0.98685. The exact message bound applies to any protocol that must recover the full register on every trial. [Finite-batch XOR calculation](finite-batches.md)
