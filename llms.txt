@@ -9,6 +9,7 @@ science/README.md maps the full scientific account.
 - What happens to a coherent superposition of hole pairs: science/affine-receiver.md
 - Minimum message rate for vanishing entanglement error, strong converse, and comparison of maximal encoders: science/optimal-rate.md
 - Why every exact optical message has rank one: science/exact-recovery.md
+- Compare the two-hole and one-hole codes at eight emitters and two arrays in science/exact-recovery.md#same-size-comparison-with-the-one-hole-code.
 - Optimal fidelity without feedback and accumulation of loss across arrays: science/no-feedback.md
 - Fixed-length site-label reports, one-array optimum and finite block protocols: science/finite-batches.md
 - Reproduction commands, tested sizes and interpretation of the numerical checks: verification/README.md
@@ -17,6 +18,8 @@ science/README.md maps the full scientific account.
 ## Study route
 
 Read learning/WILDE_BRIDGE.md with Mark M. Wilde's Quantum Information Theory (second edition), then follow the dependency map in learning/MILESTONES.md. Use science/model.md before comparing any rates.
+
+Use learning/WATROUS_BRIDGE.md for photon instruments, Choi rank and perfect correction in the eight-emitter comparison.
 
 ## Assumptions to carry into answers
 

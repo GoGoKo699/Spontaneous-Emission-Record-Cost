@@ -17,6 +17,8 @@ This encoding reaches the maximum payload of $`n-1`$ logical levels in the two-h
 
 The finite-batch question also has an operational answer. For two eight-emitter arrays, sending the three-bit XOR of the emitting sites gives an entanglement fidelity of **0.98685**. Sending both complete addresses gives unit fidelity at a cost of six bits. For **1,000 arrays of 64 emitters at 99% whole-register fidelity**, the optimal fixed-length budget lies between **47 and 59 bits** in total. [Finite-batch protocols and bounds](science/finite-batches.md)
 
+With eight emitters and seven logical levels per array, the affine two-hole code and the [one-hole uniform hyperplane](https://github.com/GoGoKo699/Fluorescence-Interference-Codes) both need **64 messages** to recover the entire 49-dimensional register after two emissions. Joint photon measurements and joint atomic recovery are allowed. Site labels attain the bound for the affine code, and coherent Householder port labels attain it for the one-hole code. [Matched exact-feedback comparison](science/exact-recovery.md#same-size-comparison-with-the-one-hole-code)
+
 A gate-model version of the zero-message receiver first converts the three-hole occupation state into binary addresses with a reversible scan. It then applies a polar isometry on a point–line incidence matrix. The scan costs $`O(n\,\mathrm{poly}(\log n))`$ gates. The address-register step has gate cost polynomial in $`\log n`$ and $`\log(1/\epsilon)`$ for error $`\epsilon`$. [Receiver circuit and resource accounting](science/affine-receiver.md)
 
 ## Read the results
@@ -26,7 +28,7 @@ A gate-model version of the zero-message receiver first converts the three-hole 
 - [Optimal communication rate](science/optimal-rate.md) for the comparison across maximal encodings and the order of limits.
 - [Zero-message recovery](science/no-feedback.md) for the optimal single-array fidelity and its behavior across independent arrays.
 - [Prior work](references/related-work.md) for the detected-jump codes and information-theoretic results used here.
-- [Learning milestones](learning/MILESTONES.md) and the [guide to Wilde](learning/WILDE_BRIDGE.md) for a structured study route. [LLM reading guide](llms.txt)
+- [Learning milestones](learning/MILESTONES.md), [guide to Wilde](learning/WILDE_BRIDGE.md), and [Watrous channel bridge](learning/WATROUS_BRIDGE.md) for a structured study route. [LLM reading guide](llms.txt)
 
 ## Reproduce the checks
 

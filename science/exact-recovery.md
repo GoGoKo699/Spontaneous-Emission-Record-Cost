@@ -48,3 +48,14 @@ The left side has rank at most one. Consequently each nonempty exact message can
 The result also holds as an entropy bound for variable-length feedback. A subnormalized Choi state for any exact outcome has rank at most one and is dominated by the total state, a projector divided by $`n^k`$. Its probability is at most $`n^{-k}`$. Hence the message entropy, and the mean length of a binary prefix code, are at least $`k\log_2 n`$.
 
 At four sites each array carries a qutrit, and exact recovery still requires $`4^k`$ messages. Allowing the whole-register infidelity to tend to zero changes the threshold to $`\log_2 3`$ bits per first emission. The [rate proof](optimal-rate.md) specifies the order of limits.
+
+## Same-size comparison with the one-hole code
+
+Both the affine two-hole code and the one-hole uniform hyperplane encode seven logical levels per array of eight equal-rate emitters. Two independent arrays carry a 49-dimensional joint register. Each array is held after its first emission and every outcome is accepted. The optical helper can measure the photons jointly and send only a classical message. The decoder can act jointly on the surviving atoms, and exact recovery preserves entanglement with an external reference. The helper and decoder share no initial entanglement. Both codes require 64 possible messages, or six fixed-length bits for two emissions. [One-hole exact feedback proof](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/dd451162e9cc42b2c6fb6ddfc5c16cc95e19edc6/science/exact-feedback.md)
+
+| Code | Optical measurement attaining the minimum | Collective-measurement converse |
+| --- | --- | --- |
+| Affine two-hole matching | Measure the two sites and send their ordered pair. | A Fourier projector bounds the rank of every exact message effect by one. |
+| One-hole uniform hyperplane | Apply the eight-port Householder detector to each photon and send the ordered port pair. | Traceless witnesses force every rank-one refinement to use product Householder modes. Distinct product port pairs have nonscalar cross-Grams, so an exact message cannot group them. |
+
+For the affine code, sending the three-bit site XOR gives whole-register entanglement fidelity 0.98685. The exact message bound applies to any protocol that must recover the full register on every trial. [Finite-batch XOR calculation](finite-batches.md)
