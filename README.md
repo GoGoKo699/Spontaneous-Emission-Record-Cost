@@ -11,11 +11,13 @@ How much information must a photon detector send to recover an unknown quantum s
 
 ## What the decoder uses
 
-Give the $n=2^m$ sites binary addresses. A logical basis state labelled by a nonzero string $d$ is an equal superposition over pairs of initially unexcited sites whose addresses have bitwise XOR $d$. When site $i$ emits, the XOR of the three unexcited sites is $i\oplus d$. The decoder can process these alternatives coherently and preserve a superposition of logical labels. A measurement that lists the three unexcited sites would destroy that coherence.
+Give the $`n=2^m`$ sites binary addresses. A logical basis state labelled by a nonzero string $`d`$ is an equal superposition over pairs of initially unexcited sites whose addresses have bitwise XOR $`d`$. When site $`i`$ emits, the XOR of the three unexcited sites is $`i\oplus d`$. The decoder can process these alternatives coherently and preserve a superposition of logical labels. A measurement that lists the three unexcited sites would destroy that coherence.
 
-This encoding reaches the maximum payload of $n-1$ logical levels in the two-hole sector for a code that corrects every identified emission. Within that class of encoders, it minimizes the asymptotic classical communication rate. Even a joint measurement of the emitted photons cannot lower the threshold. At eight emitters, a different matching code with the same payload and exact identified-loss guarantee requires **0.52036** bits per emission, compared with **0.34501** here.
+This encoding reaches the maximum payload of $`n-1`$ logical levels in the two-hole sector for a code that corrects every identified emission. Within that class of encoders, it minimizes the asymptotic classical communication rate. Even a joint measurement of the emitted photons cannot lower the threshold. At eight emitters, a different matching code with the same payload and exact identified-loss guarantee requires **0.52036** bits per emission, compared with **0.34501** here.
 
-The finite-batch question also has an operational answer. For two eight-emitter arrays, sending the three-bit XOR of the emitting sites gives an entanglement fidelity of **0.98685**. Sending both complete addresses gives unit fidelity at a cost of six bits. [Finite-batch protocols and bounds](science/finite-batches.md)
+The finite-batch question also has an operational answer. For two eight-emitter arrays, sending the three-bit XOR of the emitting sites gives an entanglement fidelity of **0.98685**. Sending both complete addresses gives unit fidelity at a cost of six bits. For **1,000 arrays of 64 emitters at 99% whole-register fidelity**, the optimal fixed-length budget lies between **47 and 59 bits** in total. [Finite-batch protocols and bounds](science/finite-batches.md)
+
+A gate-model version of the zero-message receiver first converts the three-hole occupation state into binary addresses with a reversible scan. It then applies a polar isometry on a point–line incidence matrix. The scan costs $`O(n\,\mathrm{poly}(\log n))`$ gates. The address-register step has gate cost polynomial in $`\log n`$ and $`\log(1/\epsilon)`$ for error $`\epsilon`$. [Receiver circuit and resource accounting](science/affine-receiver.md)
 
 ## Read the results
 

@@ -63,6 +63,24 @@ jobs:
               exit "$status"
             fi
           }
+      - name: Summarize rendering evidence
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import base64
+          import gzip
+          import json
+          import os
+          from pathlib import Path
+
+          results = Path(os.environ["RUNNER_TEMP"]) / "observations"
+          for path in sorted(results.glob("*/hosted-report.json")):
+              data = json.loads(path.read_bytes())
+              print(path.parent.name, data["status"], data.get("failures", []))
+              if data.get("diagnostic_only") is not True:
+                  encoded = base64.b64encode(gzip.compress(path.read_bytes(), mtime=0))
+                  print("HOSTED_REPORT_GZIP_BASE64", path.parent.name, encoded.decode())
+          PYTHON
       - name: Preserve reports, page captures and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
