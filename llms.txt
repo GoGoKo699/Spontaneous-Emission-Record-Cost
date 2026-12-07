@@ -1,0 +1,23 @@
+# Spontaneous emission and the cost of the detector record
+
+Start at README.md for the 64-emitter example and a two-array experiment.
+science/README.md maps the full scientific account.
+
+## Questions and primary files
+
+- Model, timing, registers, payload and resources: science/model.md
+- What happens to a coherent superposition of hole pairs: science/affine-receiver.md
+- Minimum message rate for vanishing entanglement error, strong converse, and comparison of maximal encoders: science/optimal-rate.md
+- Why every exact optical message has rank one: science/exact-recovery.md
+- Optimal fidelity without feedback and accumulation of loss across arrays: science/no-feedback.md
+- Fixed-length site-label reports, one-array optimum and finite block protocols: science/finite-batches.md
+- Reproduction commands, tested sizes and interpretation of the numerical checks: verification/README.md
+- Sources and distinctions from earlier detected-jump and feedback work: references/related-work.md
+
+## Study route
+
+Read learning/WILDE_BRIDGE.md with Mark M. Wilde's Quantum Information Theory (second edition), then follow the dependency map in learning/MILESTONES.md. Use science/model.md before comparing any rates.
+
+## Assumptions to carry into answers
+
+Exactly two initially unexcited emitters. Identical independent decay up to the first registered emission in each array. The survivors can be held. The optical helper sends a classical message, with no preshared entanglement. Exact recovery is a reference-preserving channel requirement. The asymptotic threshold uses a whole-register entanglement-fidelity test and independent repetitions of a fixed encoder. A protocol restricted to direct site detection and an unrestricted optical converse have different scopes.

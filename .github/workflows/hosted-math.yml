@@ -1,0 +1,91 @@
+name: Hosted mathematics
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Prepare Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the pinned browser and formula compiler
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Verify the public copy of the rendering checks
+        run: |
+          mkdir -p "$RUNNER_TEMP/helpers" "$RUNNER_TEMP/observations"
+          cd "$RUNNER_TEMP/helpers"
+          source_url=https://raw.githubusercontent.com/GoGoKo699/Quantum-Orientation-Test/e5ed4c8d42cf4a3149ed27c0e4be3c2cfc8b675f/verification/hosted_math
+          for helper in capture_hosted_math.cjs check_rendered_math.py probe_hosted_math.cjs; do
+            curl --fail --location --silent --show-error --retry 2 "$source_url/$helper" --output "$helper"
+          done
+          sha256sum --check <<'HASHES'
+          7899ba20a77ed91ec54962611fbf93afb4c588a16af211686c742cde51d11c29  capture_hosted_math.cjs
+          edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  check_rendered_math.py
+          cf2374791bef13f29ce254179ea00aa1c38943272fc1881ec8c188876c22f631  probe_hosted_math.cjs
+          HASHES
+      - name: Probe the rendered mathematics at both viewport widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node "$RUNNER_TEMP/helpers/probe_hosted_math.cjs" \
+            --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
+            --revision "$SOURCE_SHA" --page science/optimal-rate.md \
+            --output "$RUNNER_TEMP/observations/probe"
+      - name: Check every tracked Markdown page at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          output="$RUNNER_TEMP/observations"
+          args=(--root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_SHA")
+          node "$RUNNER_TEMP/helpers/capture_hosted_math.cjs" "${args[@]}" --output "$output/full" || {
+            status=$?
+            if test -s "$output/full/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$output/full/hosted-report.json"; then
+              node "$RUNNER_TEMP/helpers/capture_hosted_math.cjs" "${args[@]}" --output "$output/resumed" --resume-from "$output/full"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Summarize rendering evidence
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import base64
+          import gzip
+          import json
+          import os
+          from pathlib import Path
+
+          results = Path(os.environ["RUNNER_TEMP"]) / "observations"
+          for path in sorted(results.glob("*/hosted-report.json")):
+              data = json.loads(path.read_bytes())
+              print(path.parent.name, data["status"], data.get("failures", []))
+              if data.get("diagnostic_only") is not True:
+                  encoded = base64.b64encode(gzip.compress(path.read_bytes(), mtime=0))
+                  print("HOSTED_REPORT_GZIP_BASE64", path.parent.name, encoded.decode())
+          PYTHON
+      - name: Preserve reports, page captures and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/observations
+          if-no-files-found: warn
+          retention-days: 14
