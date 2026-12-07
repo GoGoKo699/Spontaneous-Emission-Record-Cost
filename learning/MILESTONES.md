@@ -1,6 +1,6 @@
 # Understanding the detector record
 
-The first 12 milestones build the model from a single empty site to a complete communication task. The next 18 follow the proof from one encoded state through three recovery regimes, then compare encoders at the same payload. Within each entry, the question identifies the target, the explanation gives its place in the argument, and the final line points to prerequisites and sources. The [Wilde bridge](WILDE_BRIDGE.md) gives the anchor sections and a worked four-site example.
+The first 12 milestones build the model from a single empty site to a complete communication task. The next 18 follow the proof from one encoded state through three recovery regimes, then compare encoders at the same payload. Within each entry, the question identifies the target, the explanation gives its place in the argument, and the final line points to prerequisites and sources. The [Wilde bridge](WILDE_BRIDGE.md) gives the anchor sections and a worked four-site example. Use the [Nielsen–Chuang supplement](NIELSEN_CHUANG_EXACT_FEEDBACK.md) alongside M23 and M24 for the exact two-array comparison.
 
 ## Background and preliminaries
 

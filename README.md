@@ -17,6 +17,8 @@ This encoding reaches the maximum payload of $`n-1`$ logical levels in the two-h
 
 The finite-batch question also has an operational answer. For two eight-emitter arrays, sending the three-bit XOR of the emitting sites gives an entanglement fidelity of **0.98685**. Sending both complete addresses gives unit fidelity at a cost of six bits. For **1,000 arrays of 64 emitters at 99% whole-register fidelity**, the optimal fixed-length budget lies between **47 and 59 bits** in total. [Finite-batch protocols and bounds](science/finite-batches.md)
 
+The one-hole uniform hyperplane code also stores seven logical levels per eight-emitter array. With two arrays stopped after one emission each, both codes require **64 possible feedback messages** for exact recovery of the 49-dimensional register, even with a joint optical measurement and a joint atomic recovery. The one-hole code attains the bound by coherently mixing the optical paths before detection. [Matched comparison](science/exact-recovery.md#matched-one-hole-comparison) · [One-hole proof](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/main/science/exact-feedback.md)
+
 A gate-model version of the zero-message receiver first converts the three-hole occupation state into binary addresses with a reversible scan. It then applies a polar isometry on a point–line incidence matrix. The scan costs $`O(n\,\mathrm{poly}(\log n))`$ gates. The address-register step has gate cost polynomial in $`\log n`$ and $`\log(1/\epsilon)`$ for error $`\epsilon`$. [Receiver circuit and resource accounting](science/affine-receiver.md)
 
 ## Read the results
@@ -26,7 +28,7 @@ A gate-model version of the zero-message receiver first converts the three-hole 
 - [Optimal communication rate](science/optimal-rate.md) for the comparison across maximal encodings and the order of limits.
 - [Zero-message recovery](science/no-feedback.md) for the optimal single-array fidelity and its behavior across independent arrays.
 - [Prior work](references/related-work.md) for the detected-jump codes and information-theoretic results used here.
-- [Learning milestones](learning/MILESTONES.md) and the [guide to Wilde](learning/WILDE_BRIDGE.md) for a structured study route. [LLM reading guide](llms.txt)
+- [Learning milestones](learning/MILESTONES.md), the [guide to Wilde](learning/WILDE_BRIDGE.md) for feedback compression, and the [Nielsen–Chuang supplement](learning/NIELSEN_CHUANG_EXACT_FEEDBACK.md) for exact feedback. [LLM reading guide](llms.txt)
 
 ## Reproduce the checks
 

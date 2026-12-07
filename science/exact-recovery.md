@@ -48,3 +48,16 @@ The left side has rank at most one. Consequently each nonempty exact message can
 The result also holds as an entropy bound for variable-length feedback. A subnormalized Choi state for any exact outcome has rank at most one and is dominated by the total state, a projector divided by $`n^k`$. Its probability is at most $`n^{-k}`$. Hence the message entropy, and the mean length of a binary prefix code, are at least $`k\log_2 n`$.
 
 At four sites each array carries a qutrit, and exact recovery still requires $`4^k`$ messages. Allowing the whole-register infidelity to tend to zero changes the threshold to $`\log_2 3`$ bits per first emission. The [rate proof](optimal-rate.md) specifies the order of limits.
+
+## Matched one-hole comparison
+
+Use eight equal-rate emitters per array and seven logical levels per array. Hold each array after its first emission and count both emissions in every trial. The joint receiver must recover the entire 49-dimensional logical register and its correlations with an untouched reference. The photon helper may measure the two photons jointly, sends only a classical message, and shares no initial entanglement with the atomic receiver. The atomic recovery may act jointly on both arrays. The exact feedback alphabet has size 64, equivalent to six fixed-length bits for the batch.
+
+| Code | First-emission rate per array | Measurement that attains the bound | Minimum messages for two arrays |
+| --- | --- | --- | ---: |
+| Two-hole affine matching | $`6\gamma`$ | Resolve each emitting site and send both site addresses | 64 |
+| One-hole uniform hyperplane | $`7\gamma`$ | Apply the eight-port Householder mixer to each photon and send both port addresses | 64 |
+
+The rates set the wait for the stopping signal. The normalized jump on the fixed excitation sector is independent of that wait. For the affine matching code, the translation and Fourier-character argument above gives the lower bound. For the uniform hyperplane, the 64 product Householder outcomes have nonscalar cross-Grams for every distinct pair. To cover coherent effects as well, the one-hole proof pulls a traceless logical test back to the two-photon coefficient space. The resulting Hermitian form has one positive and 63 negative eigenvalues. Exactness makes each message's effect support totally isotropic for this form, so the support has dimension at most one. Completeness on the 64-dimensional path-pair space then requires 64 effects. [One-hole proof](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/main/science/exact-feedback.md) · [Learning supplement](../learning/NIELSEN_CHUANG_EXACT_FEEDBACK.md)
+
+The affine code's three-bit XOR report attains an entanglement fidelity of approximately 0.98685 for this batch. The exact theorem sets the alphabet when that fidelity must equal one. [Finite-batch calculation](finite-batches.md)
