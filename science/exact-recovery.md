@@ -49,15 +49,15 @@ The result also holds as an entropy bound for variable-length feedback. A subnor
 
 At four sites each array carries a qutrit, and exact recovery still requires $`4^k`$ messages. Allowing the whole-register infidelity to tend to zero changes the threshold to $`\log_2 3`$ bits per first emission. The [rate proof](optimal-rate.md) specifies the order of limits.
 
-## Matched one-hole comparison
+## Same-size comparison with the one-hole code
 
-Use eight equal-rate emitters per array and seven logical levels per array. Hold each array after its first emission and count both emissions in every trial. The joint receiver must recover the entire 49-dimensional logical register and its correlations with an untouched reference. The photon helper may measure the two photons jointly, sends only a classical message, and shares no initial entanglement with the atomic receiver. The atomic recovery may act jointly on both arrays. The exact feedback alphabet has size 64, equivalent to six fixed-length bits for the batch.
+Both the affine two-hole code and the one-hole uniform hyperplane encode seven logical levels per array of eight equal-rate emitters. Two independent arrays carry a 49-dimensional joint register. Each array is held after its first emission and every outcome is accepted. The optical helper can measure the photons jointly and send only a classical message. The decoder can act jointly on the surviving atoms, and exact recovery preserves entanglement with an external reference. The helper and decoder share no initial entanglement. Both codes require 64 possible messages, or six fixed-length bits for two emissions. [One-hole exact feedback proof](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/41cb77771745810cbf138612e3ece09407cddf95/science/exact-feedback.md)
 
-| Code | First-emission rate per array | Measurement that attains the bound | Minimum messages for two arrays |
-| --- | --- | --- | ---: |
-| Two-hole affine matching | $`6\gamma`$ | Resolve each emitting site and send both site addresses | 64 |
-| One-hole uniform hyperplane | $`7\gamma`$ | Apply the eight-port Householder mixer to each photon and send both port addresses | 64 |
+| Code | Optical measurement attaining the minimum | Collective-measurement converse |
+| --- | --- | --- |
+| Affine two-hole matching | Measure the two sites and send their ordered pair. | A Fourier projector bounds the rank of every exact message effect by one. |
+| One-hole uniform hyperplane | Apply the eight-port Householder detector to each photon and send the ordered port pair. | Traceless witnesses force every rank-one refinement to use product Householder modes. Distinct product port pairs have nonscalar cross-Grams, so an exact message cannot group them. |
 
-The rates set the wait for the stopping signal. The normalized jump on the fixed excitation sector is independent of that wait. For the affine matching code, the translation and Fourier-character argument above gives the lower bound. For the uniform hyperplane, the 64 product Householder outcomes have nonscalar cross-Grams for every distinct pair. To cover coherent effects as well, the one-hole proof pulls a traceless logical test back to the two-photon coefficient space. The resulting Hermitian form has one positive and 63 negative eigenvalues. Exactness makes each message's effect support totally isotropic for this form, so the support has dimension at most one. Completeness on the 64-dimensional path-pair space then requires 64 effects. [One-hole proof](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/main/science/exact-feedback.md) · [Learning supplement](../learning/NIELSEN_CHUANG_EXACT_FEEDBACK.md)
+The one-hole code also has a separate rank bound for individual effects. A traceless logical test gives a photon form with one positive and 63 negative directions. Exact recovery makes the form vanish on each message support, which therefore has dimension at most one. This gives the same message bound by POVM completeness. [Photon-space witness](https://github.com/GoGoKo699/Fluorescence-Interference-Codes/blob/main/science/feedback-witness.md)
 
-The affine code's three-bit XOR report attains an entanglement fidelity of approximately 0.98685 for this batch. The exact theorem sets the alphabet when that fidelity must equal one. [Finite-batch calculation](finite-batches.md)
+For the affine code, sending the three-bit site XOR gives whole-register entanglement fidelity 0.98685. The exact message bound applies to any protocol that must recover the full register on every trial. [Finite-batch XOR calculation](finite-batches.md)

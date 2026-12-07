@@ -1,6 +1,6 @@
 # Understanding the detector record
 
-The first 12 milestones build the model from a single empty site to a complete communication task. The next 18 follow the proof from one encoded state through three recovery regimes, then compare encoders at the same payload. Within each entry, the question identifies the target, the explanation gives its place in the argument, and the final line points to prerequisites and sources. The [Wilde bridge](WILDE_BRIDGE.md) gives the anchor sections and a worked four-site example. Use the [Nielsen–Chuang supplement](NIELSEN_CHUANG_EXACT_FEEDBACK.md) alongside M23 and M24 for the exact two-array comparison.
+The first 12 milestones build the model from a single empty site to a complete communication task. The next 18 follow the proof from one encoded state through three recovery regimes, then compare encoders at the same payload. Within each entry, the question identifies the target, the explanation gives its place in the argument, and the final line points to prerequisites and sources. The [Wilde bridge](WILDE_BRIDGE.md) gives the anchor sections and a worked four-site example. The [Watrous channel bridge](WATROUS_BRIDGE.md) develops the exact message bound and compares the affine matching code with the one-hole Householder code.
 
 ## Background and preliminaries
 
@@ -148,7 +148,7 @@ Builds on M05, M12 and M20. [Exact branch correction](../science/exact-recovery.
 
 **How does one prove that exact recovery needs the full alphabet, even across a batch?** Cross-products of different affine site maps translate the nonzero logical differences. Their disjoint supports isolate distinct translations. Fourier inversion turns the correction constraints into compressions of rank-one character projectors. Each exact outcome has Kraus rank at most one, while the whole channel has rank $`n^k`$.
 
-Builds on M15–M16 and M23. [Translation and rank proof](../science/exact-recovery.md)
+Builds on M15–M16 and M23. [Translation and rank proof](../science/exact-recovery.md) · [Matched one-hole comparison](../science/exact-recovery.md#same-size-comparison-with-the-one-hole-code)
 
 ### M25 Recovering with a silent detector
 

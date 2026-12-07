@@ -38,3 +38,5 @@ For the maximally mixed logical qutrit, each known-site survivor state is unifor
 **What is particular to the memory.** The hole matchings fix how the survivor states overlap. In each XOR sector, their Gram matrix has one eigenvalue 3 and $`n-2`$ equal smaller eigenvalues. For any competing maximal code in the same sector, the Gram eigenvalues obey two common moment constraints and an upper bound of 3. The affine spectrum minimizes the resulting conditional entropy. Exact correction uses a different property of these branches: Fourier projectors rule out combining two linearly independent error operators under one exact recovery instruction. [Spectral optimization](../science/optimal-rate.md) · [Fourier argument](../science/exact-recovery.md)
 
 The [30-milestone map](MILESTONES.md) connects this example to the proof. For intermediate message budgets, use the [finite-batch analysis](../science/finite-batches.md) alongside the [zero-message decoder](../science/no-feedback.md).
+
+The [Watrous channel bridge](WATROUS_BRIDGE.md) uses Choi, Kraus, and Stinespring representations to compare exact feedback for the affine matching and one-hole Householder codes.
